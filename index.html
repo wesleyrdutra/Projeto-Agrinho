@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Caminho da Merenda</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!--
+    Fontes via Google Fonts:
+    - "Space Mono" para código/rótulos técnicos
+    - "Fraunces" para títulos com personalidade orgânica
+    - "DM Sans" para corpo de texto legível
+    SUBSTITUIÇÃO LOCAL: baixe em fonts.google.com e coloque em /assets/fonts/
+    referenciando com @font-face no style.css
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- ==================== HEADER / NAV ==================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" role="navigation" aria-label="Navegação principal">
+
+      <!-- Logotipo -->
+      <a href="#hero" class="logo" aria-label="Ir ao início">
+        <!-- SUBSTITUA: /assets/img/logo.svg -->
+        <span class="logo-icon">🌱</span>
+        <span class="logo-text">Caminho<br /><strong>da Merenda</strong></span>
+      </a>
+
+      <!-- Links de navegação (SPA: âncoras internas) -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#mapa-jornada" class="nav-link" data-section="mapa-jornada">A Jornada</a></li>
+        <li><a href="#dados" class="nav-link" data-section="dados">Impacto</a></li>
+        <li><a href="#sobre" class="nav-link" data-section="sobre">Sobre</a></li>
+      </ul>
+
+      <!-- Botão hamburger (mobile) -->
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content">
+
+    <!-- ---- SEÇÃO 1: HERO ---- -->
+    <section class="hero" id="hero" aria-labelledby="hero-titulo">
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+      <!-- SUBSTITUA: coloque em background-image no CSS ou como <img> abaixo -->
+      <!-- <img src="assets/img/hero-campo.jpg" alt="" class="hero-bg-img" aria-hidden="true" /> -->
+
+      <div class="hero-content">
+        <p class="hero-pretitulo">Programa de Alimentação Escolar</p>
+        <h1 id="hero-titulo" class="hero-titulo">
+          Do Campo <em>ao Prato.</em>
+        </h1>
+        <p class="hero-subtitulo">
+          <b>Descubra como o <strong>feijão carioca</strong> da Fazenda Boa Terra
+          percorre 120 km até a merenda de 4.800 estudantes —
+          com <strong>zero desperdício</strong> e práticas 100% sustentáveis.</b>
+        </p>
+        <a href="#mapa-jornada" class="btn-cta">
+          Ver a jornada
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Indicador de rolagem animado -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-dot"></div>
+      </div>
+    </section>
+
+    <!-- ---- SEÇÃO 2: MAPA DE JORNADA (INTERATIVO) ---- -->
+    <section class="mapa-jornada" id="mapa-jornada" aria-labelledby="mapa-titulo">
+      <div class="section-container">
+
+        <header class="section-header">
+          <span class="section-label">Mapa Interativo</span>
+          <h2 id="mapa-titulo" class="section-titulo">A Jornada do Feijão</h2>
+          <p class="section-descricao">
+            Clique em cada etapa para descobrir as práticas sustentáveis
+            e os protagonistas desta história.
+          </p>
+        </header>
+
+        <!-- Trilha visual do mapa (renderizada pelo JS) -->
+        <div class="mapa-wrapper" role="region" aria-label="Mapa de jornada interativo">
+
+          <!-- Linha de progresso da trilha -->
+          <div class="trilha-linha" aria-hidden="true">
+            <div class="trilha-progresso" id="trilha-progresso"></div>
+          </div>
+
+          <!-- Nós da trilha (gerados pelo JS) -->
+          <div class="trilha-nos" id="trilha-nos" role="list">
+            <!-- Preenchido pelo script.js -->
+          </div>
+        </div>
+
+        <!-- Painel de detalhes (manipulado pelo JS ao clicar nos nós) -->
+        <article
+          class="painel-detalhe"
+          id="painel-detalhe"
+          aria-live="polite"
+          aria-label="Detalhes da etapa selecionada"
+        >
+          <!-- Conteúdo injetado pelo script.js -->
+          <div class="painel-placeholder">
+            <span class="placeholder-icon" aria-hidden="true">👆</span>
+            <p>Selecione uma etapa acima para ver os detalhes</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ---- SEÇÃO 3: DADOS DE IMPACTO ---- -->
+    <section class="dados-impacto" id="dados" aria-labelledby="dados-titulo">
+      <div class="section-container">
+
+        <header class="section-header section-header--light">
+          <span class="section-label">Números que importam</span>
+          <h2 id="dados-titulo" class="section-titulo">Impacto Real</h2>
+        </header>
+
+        <!-- Cards de métricas (renderizados pelo JS) -->
+        <div class="metricas-grid" id="metricas-grid" role="list">
+          <!-- Preenchido pelo script.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---- SEÇÃO 4: SOBRE O PROJETO ---- -->
+    <section class="sobre" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="section-container sobre-grid">
+
+        <div class="sobre-texto">
+          <span class="section-label">O Projeto</span>
+          <h2 id="sobre-titulo" class="section-titulo">Por que rastrear a merenda?</h2>
+          <p>
+            A merenda escolar é uma das maiores políticas públicas de alimentação
+            do Brasil. Quando conectamos <strong>produtor local</strong>,
+            <strong>cooperativa</strong> e <strong>escola</strong>, criamos
+            uma cadeia que fortalece a economia rural, reduz emissões de transporte
+            e garante alimentos frescos às crianças.
+          </p>
+          <p>
+            Este projeto nasceu da parceria entre agricultores familiares do
+            noroeste do Paraná e a Secretaria de Educação Municipal,
+            e hoje é referência nacional no <strong>PNAE</strong>
+            (Programa Nacional de Alimentação Escolar).
+          </p>
+
+          <!-- SUBSTITUA: link para PDF real -->
+          <a href="assets/docs/relatorio-sustentabilidade.pdf" class="btn-secundario" download>
+            📄 Baixar Relatório de Sustentabilidade
+          </a>
+        </div>
+
+        <figure class="sobre-figura">
+          <!--
+            SUBSTITUA esta imagem placeholder:
+            <img src="assets/img/sobre-campo.jpg" alt="Agricultora colhendo feijão na Fazenda Boa Terra" />
+          -->
+          <div class="img-placeholder" aria-label="Foto: Fazenda Boa Terra">
+            <span class="img-placeholder-icon">🌾</span>
+            <p class="img-placeholder-texto">
+              <br><img src="assets/img/sobre-campo.jpg" alt="Agricultora colhendo feijão na Fazenda Boa Terra" /></br>
+              <!--<code>assets/img/sobre-campo.jpg</code>-->
+            </p>
+          </div>
+          <figcaption>Fazenda Fictícia Boa Terra — Floraí, PR</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+
+      <div class="footer-marca">
+        <span class="logo-icon">🌱</span>
+        <span>Caminho da Merenda</span>
+      </div>
+
+      <p class="footer-copy">
+        Programa de Alimentação Escolar Sustentável &copy; <span id="footer-ano"></span>
+      </p>
+
+      <!-- SUBSTITUA: links reais de redes sociais -->
+      <nav class="footer-social" aria-label="Redes sociais">
+        <a href="#" aria-label="Instagram" class="social-link">
+          <!-- SUBSTITUA: <img src="assets/icons/instagram.svg" alt="" /> -->
+          <span aria-hidden="true">📸</span>
+        </a>
+        <a href="#" aria-label="Facebook" class="social-link">
+          <!-- SUBSTITUA: <img src="assets/icons/facebook.svg" alt="" /> -->
+          <span aria-hidden="true">📘</span>
+        </a>
+      </nav>
+
+    </div>
+  </footer>
+
+  <!-- Script principal -->
+  <script src="assets/js/script.js"></script>
+
+</body>
+</html>
